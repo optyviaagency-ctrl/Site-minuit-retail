@@ -4,6 +4,17 @@
    Registre : magazine premium / club privé / design industriel
    ============================================================ */
 
+/* ---------- Polices de marque (auto-hébergées — kit officiel) ----------
+   Mêmes fichiers que le panel et l'écran des machines. Plus de requête
+   Google Fonts (perf + respect RGPD : aucun appel vers un tiers). */
+@font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/cormorant_garamond_medium.woff2") format("woff2"); font-weight: 300 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/cormorant_garamond_medium_italic.woff2") format("woff2"); font-weight: 300 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../assets/fonts/instrument_sans_regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../assets/fonts/instrument_sans_medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../assets/fonts/instrument_sans_semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("../assets/fonts/martian_mono_regular.woff2") format("woff2"); font-weight: 300 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("../assets/fonts/martian_mono_medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
 :root {
   /* — Obscurité chaude, plusieurs niveaux très fins — */
   --black:      #060505;
@@ -28,8 +39,16 @@
   --text-dim:   #8a8072;
   --label:      #b8ad97;
 
-  --radius:     2px;
-  --radius-sm:  2px;
+  /* — Arrondis du kit officiel (panel + machines) — */
+  --radius-sm:  6px;    /* boutons, champs */
+  --radius:     10px;   /* petites cartes, pastilles */
+  --radius-lg:  14px;   /* cartes */
+  --radius-xl:  18px;   /* grands blocs, images */
+
+  /* — Matières reprises du kit — */
+  --card:       linear-gradient(160deg, #191612 0%, #121010 100%);
+  --shadow:     0 1px 0 rgba(255,240,210,0.04) inset, 0 10px 30px -18px rgba(0,0,0,0.9);
+  --glow:       drop-shadow(0 0 3px rgba(217,196,156,0.45)); /* halo néon du pictogramme */
 
   --maxw:       1240px;
   --gutter:     32px;
@@ -98,6 +117,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-family: var(--ff-mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--text); padding: 16px 26px; border: 1px solid var(--line-2);
   background: transparent; cursor: pointer; position: relative; overflow: hidden;
+  border-radius: var(--radius-sm);
   transition: color .5s var(--ease), border-color .5s var(--ease);
 }
 .cta .arw { transition: transform .5s var(--ease); }
@@ -132,7 +152,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* — Logotype : monogramme + MINUIT (serif) RETAIL (mono) — */
 .brand { display: inline-flex; align-items: center; gap: 13px; }
-.brand-mono { color: var(--gold); display: inline-flex; }
+.brand-mono { color: var(--gold); display: inline-flex; filter: var(--glow); }
 .brand-word { display: flex; flex-direction: column; line-height: 1; }
 .brand-name { font-family: var(--serif); font-weight: 500; font-size: 22px; letter-spacing: 0.22em; color: var(--text); padding-left: 0.22em; }
 .brand-sub { font-family: var(--ff-mono); font-size: 8px; letter-spacing: 0.44em; color: var(--gold); margin-top: 3px; padding-left: 0.44em; }
@@ -144,7 +164,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .main-nav a.active::after, .main-nav a:hover::after { right: 0; }
 .header-cta { margin-left: 8px; }
 
-.nav-toggle { display: none; margin-left: auto; width: 42px; height: 42px; background: none; border: 1px solid var(--line-2); cursor: pointer; position: relative; }
+.nav-toggle { display: none; margin-left: auto; width: 42px; height: 42px; background: none; border: 1px solid var(--line-2); border-radius: var(--radius-sm); cursor: pointer; position: relative; }
 .nav-toggle span { position: absolute; left: 11px; right: 11px; height: 1px; background: var(--text); transition: transform .35s var(--ease), opacity .2s; }
 .nav-toggle span:nth-child(1) { top: 15px; } .nav-toggle span:nth-child(2) { top: 21px; } .nav-toggle span:nth-child(3) { top: 27px; }
 .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -237,7 +257,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .manifesto .idx { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--text-dim); padding-top: 14px; align-self: start; }
 
 /* Image d'ambiance (nuit / lounge) — habille la colonne de droite sur desktop */
-.manifesto-media { position: relative; margin: 0; overflow: hidden; border-radius: 3px; aspect-ratio: 680 / 971; }
+.manifesto-media { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-xl); aspect-ratio: 680 / 971; }
 .manifesto-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% center; filter: saturate(0.98) contrast(1.04) brightness(0.92); }
 .manifesto-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(180deg, transparent 55%, rgba(6,5,5,0.55)); }
 .manifesto-tag { position: absolute; left: 16px; bottom: 14px; z-index: 2; font-family: var(--ff-mono); font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); padding: 6px 12px; border: 1px solid var(--line-2); background: rgba(6,5,5,0.42); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
@@ -276,10 +296,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .product-figure { position: relative; max-width: 720px; margin: 0 auto; padding: 10px 0; }
 /* Plan studio sur fond clair : présenté comme une planche produit encadrée,
    pas assombri. Léger cadre champagne + coins arrondis pour l'ancrer sur le noir. */
-.product-figure img { position: relative; z-index: 1; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--line-2); filter: saturate(1.02) contrast(1.02); }
+.product-figure img { position: relative; z-index: 1; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line-2); filter: saturate(1.02) contrast(1.02); }
 /* Vue éclatée (fond sombre) : pleine largeur, sans cadre — elle se fond dans le noir. */
 .product-figure--wide { max-width: 100%; margin-top: 0; }
-.product-figure--wide img { border: none; border-radius: 2px; filter: saturate(0.97) contrast(1.04) brightness(0.98); }
+.product-figure--wide img { border: none; border-radius: var(--radius-lg); filter: saturate(0.97) contrast(1.04) brightness(0.98); }
 .product-figure .cap { margin-top: 30px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 18px; }
 .product-figure .cap span { font-family: var(--ff-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 .product-figure .cap p { color: var(--text-dim); font-size: 0.9rem; max-width: 60ch; }
@@ -343,7 +363,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .rc-grid span::before { content: attr(data-y); position: absolute; left: -54px; top: -0.62em; width: 46px; text-align: right; font-family: var(--ff-mono); font-size: 10px; letter-spacing: 0.04em; color: var(--text-dim); }
 .rc-bars { position: relative; z-index: 1; height: 360px; padding: 0 0 46px 54px; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(12px, 2.6vw, 34px); align-items: end; }
 .rc-bar { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
-.rc-fill { width: 100%; max-width: 92px; height: 0; align-self: center; border-radius: 3px 3px 0 0;
+.rc-fill { width: 100%; max-width: 92px; height: 0; align-self: center; border-radius: 6px 6px 0 0;
   background: linear-gradient(180deg, var(--gold-deep), #8b7649); transition: height 1.1s var(--ease); }
 .revchart.in .rc-fill { height: var(--h); }
 .rc-bar.best .rc-fill { background: linear-gradient(180deg, #efe3c4, var(--gold)); box-shadow: 0 0 40px -8px rgba(217,196,156,0.55); }
@@ -355,7 +375,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---- Cartes d'hypothèses ---- */
 .hypo { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.hypo-item { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(180deg, rgba(217,196,156,0.035), transparent 70%); }
+.hypo-item { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 10px; background: var(--card); box-shadow: var(--shadow); }
 .hypo-v { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.05rem); color: var(--gold); letter-spacing: -0.01em; line-height: 1; }
 .hypo-v em { font-family: var(--ff-mono); font-style: normal; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin-left: 6px; }
 .hypo-k { font-size: 0.9rem; color: var(--text-muted); line-height: 1.4; }
@@ -430,26 +450,26 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; background: v
 .form { display: grid; gap: 30px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 .field { position: relative; display: flex; flex-direction: column; }
-.field label { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 12px; }
+.field label { font-family: var(--ff-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 9px; }
 .field label .opt { color: var(--text-dim); opacity: 0.6; }
+/* Champs pleins, repris du panel / de l'écran machine (16px = pas de zoom iOS) */
 .field input, .field select, .field textarea {
-  font-family: var(--ff-body); font-size: 1rem; color: var(--text);
-  background: transparent; border: none; border-bottom: 1px solid var(--line-2);
-  padding: 10px 0; transition: border-color .4s var(--ease);
+  font-family: var(--ff-body); font-size: 16px; color: var(--text);
+  background: var(--bg-alt); border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+  padding: 13px 14px; transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
 }
 .field input::placeholder, .field textarea::placeholder { color: var(--text-dim); }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--gold); }
-.field textarea { resize: vertical; min-height: 40px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.field textarea { resize: vertical; min-height: 84px; }
 .field select {
   appearance: none; -webkit-appearance: none; -moz-appearance: none;
-  color: var(--text); cursor: pointer; padding-right: 34px;
-  background-color: transparent;
+  color: var(--text); cursor: pointer; padding-right: 40px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23d9c49c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 4px center;
+  background-position: right 14px center;
   background-size: 12px 8px;
 }
-.field select:hover { border-bottom-color: var(--gold); }
+.field select:hover { border-color: var(--line); }
 .field select option { background: var(--surface); color: var(--text); }
 .form .cta { justify-self: start; margin-top: 6px; }
 /* Message d'état du formulaire : invisible tant qu'il est vide, panneau bien visible sinon */
@@ -479,6 +499,15 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; background: v
 .form-status.err::before { content: "!"; background: #d98a7a; color: #2a0f0a; }
 @keyframes statusIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .form-legal { font-size: 0.78rem; color: var(--text-dim); }
+
+/* ============================================================
+   BANDEAU LÉGAL CLAIR — repris de l'écran des machines
+   ============================================================ */
+.legal-banner { background: #f2eee6; color: #17130a; border-top: 1px solid rgba(0,0,0,0.08); }
+.legal-banner .wrap { display: flex; align-items: center; gap: 16px; padding-top: 13px; padding-bottom: 13px; }
+.legal-banner .lb-age { flex: none; font-family: var(--ff-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.06em; color: #17130a; border: 1.5px solid #17130a; border-radius: 999px; padding: 3px 11px; }
+.legal-banner p { margin: 0; color: #17130a; font-size: 0.82rem; line-height: 1.45; }
+@media (max-width: 560px) { .legal-banner p { font-size: 0.76rem; } }
 
 /* ============================================================
    FOOTER — sobre, éditorial
@@ -546,7 +575,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; background: v
   color: var(--text-muted);
   padding: 9px 16px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 999px;
   transition: color .2s ease, border-color .2s ease;
 }
 .zone-list li:hover {
@@ -585,7 +614,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; background: v
 .prose blockquote { margin: 36px 0; padding: 6px 0 6px 26px; border-left: 2px solid var(--gold); font-family: var(--serif); font-style: italic; font-size: 1.4rem; line-height: 1.38; color: var(--text); }
 .prose .note { font-size: .92rem; color: var(--text-dim); }
 
-.article-cta { margin-top: 64px; padding: 40px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.article-cta { margin-top: 64px; padding: 40px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow); }
 .article-cta h2 { font-family: var(--serif); font-weight: 500; font-size: 1.75rem; margin: 0 0 10px; }
 .article-cta p { color: var(--text-muted); margin: 0 0 24px; max-width: 52ch; }
 /* Le bouton hérite sinon de `.prose a` (doré + souligné) → texte doré invisible sur fond doré.
