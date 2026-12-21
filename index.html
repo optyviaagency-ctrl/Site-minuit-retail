@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Distributeur automatique de vape en discothèque &amp; bar de nuit — PACA | Minuit Retail</title>
-  <meta name="description" content="Minuit Retail installe des distributeurs automatiques de vapes et pods rechargeables dans les discothèques et bars de nuit du littoral méditerranéen — du Cap d'Agde à Monaco (PACA, Côte d'Azur, Occitanie). Aucun investissement pour l'établissement, revenu sur chaque vente, contrôle d'âge intégré." />
+  <meta name="description" content="Distributeurs automatiques de vapes et pods pour discothèques et bars de nuit, du Cap d'Agde à Monaco. Zéro investissement, revenu sur chaque vente." />
   <meta name="keywords" content="distributeur automatique vape, distributeur pods rechargeables, distributeur cigarette électronique discothèque, distributeur automatique bar de nuit, distributeur vape PACA, distributeur vape Côte d'Azur, machine à vape boîte de nuit, distributeur puff établissement de nuit, distributeur vape Nice, distributeur vape Marseille, distributeur vape Cannes, distributeur vape Saint-Tropez, distributeur vape Cap d'Agde, distributeur vape Monaco" />
   <meta name="theme-color" content="#0a0908" />
   <meta name="author" content="Minuit Retail" />
@@ -21,7 +21,7 @@
   <meta property="og:url" content="https://minuitretail.fr/" />
   <meta property="og:title" content="Distributeur automatique de vape en discothèque &amp; bar de nuit — PACA" />
   <meta property="og:description" content="Un distributeur automatique de vapes et pods rechargeables installé dans votre établissement de nuit, du Cap d'Agde à Monaco. Vous fournissez l'emplacement, nous nous occupons du reste — revenu sur chaque vente." />
-  <meta property="og:image" content="https://minuitretail.fr/assets/og-image.png" />
+  <meta property="og:image" content="https://minuitretail.fr/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Distributeur automatique Minuit Retail intégré dans un établissement de nuit premium." />
@@ -29,14 +29,15 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Distributeur automatique de vape en discothèque &amp; bar — PACA | Minuit Retail" />
   <meta name="twitter:description" content="Distributeurs de vapes et pods rechargeables pour les établissements de nuit de la région PACA. Aucun investissement, revenu sur chaque vente." />
-  <meta name="twitter:image" content="https://minuitretail.fr/assets/og-image.png" />
+  <meta name="twitter:image" content="https://minuitretail.fr/assets/og-image.jpg" />
   <meta name="twitter:image:alt" content="Distributeur automatique Minuit Retail intégré dans un établissement de nuit premium." />
 
   <link rel="icon" href="assets/brand/minuit-icone-app.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="assets/brand/minuit-icone-apple-180.png" sizes="180x180" />
   <link rel="apple-touch-icon" href="assets/brand/minuit-icone-apple-180.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="preload" as="image" href="assets/hero-lounge.jpg" />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/hero-lounge-640.webp 640w, assets/hero-lounge-1122.webp 1122w" imagesizes="(min-width:861px) 48vw, 100vw" />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant_garamond_medium.woff2" crossorigin />
   <link rel="stylesheet" href="css/styles.css" />
 
   <!-- Mesure d'audience respectueuse (sans cookie, sans bandeau) — à activer.
@@ -60,7 +61,7 @@
           "width": 180,
           "height": 180
         },
-        "image": "https://minuitretail.fr/assets/og-image.png",
+        "image": "https://minuitretail.fr/assets/og-image.jpg",
         "email": "contact@minuitretail.fr",
         "slogan": "Les essentiels de votre nuit.",
         "description": "Minuit Retail installe et exploite des distributeurs automatiques de vapes et de pods rechargeables dans les discothèques, bars de nuit et beach clubs du littoral méditerranéen — du Cap d'Agde à Monaco, en passant par la Provence-Alpes-Côte d'Azur.",
@@ -110,7 +111,7 @@
         "name": "Distributeur automatique de vape en discothèque & bar de nuit — PACA",
         "isPartOf": { "@id": "https://minuitretail.fr/#website" },
         "about": { "@id": "https://minuitretail.fr/#organization" },
-        "primaryImageOfPage": "https://minuitretail.fr/assets/og-image.png",
+        "primaryImageOfPage": "https://minuitretail.fr/assets/og-image.jpg",
         "inLanguage": "fr-FR"
       },
       {
@@ -253,7 +254,10 @@
     <!-- ============ HERO ============ -->
     <section class="hero">
       <div class="hero-media">
-        <img src="assets/hero-lounge.jpg" width="1122" height="1402" alt="Distributeur Minuit Retail installé dans un lounge de nuit premium, vue sur la ville." fetchpriority="high" />
+        <picture>
+          <source type="image/webp" srcset="assets/hero-lounge-640.webp 640w, assets/hero-lounge-1122.webp 1122w" sizes="(min-width:861px) 48vw, 100vw" />
+          <img src="assets/hero-lounge.jpg" width="1122" height="1402" alt="Distributeur Minuit Retail installé dans un lounge de nuit premium, vue sur la ville." fetchpriority="high" />
+        </picture>
       </div>
       <div class="wrap hero-inner">
         <p class="kicker hero-kicker">Les essentiels de votre nuit</p>
@@ -287,7 +291,10 @@
           <p class="foot reveal">Un distributeur pensé pour l'univers nocturne : discret, autonome, connecté. Il n'occupe presque aucun espace, ne demande aucune gestion, et prolonge le service de l'établissement là où il s'arrêtait.</p>
         </div>
         <figure class="manifesto-media reveal-img">
-          <img src="assets/manifesto.jpg" width="680" height="971" alt="Distributeur Minuit Retail allumé dans un lounge, écran de sélection éclairé face à une skyline nocturne." loading="lazy" />
+          <picture>
+            <source type="image/webp" srcset="assets/manifesto-440.webp 440w, assets/manifesto-680.webp 680w" sizes="(min-width:961px) 38vw, 90vw" />
+            <img src="assets/manifesto.jpg" width="680" height="971" alt="Distributeur Minuit Retail allumé dans un lounge, écran de sélection éclairé face à une skyline nocturne." loading="lazy" />
+          </picture>
           <span class="manifesto-tag" aria-hidden="true">Minuit passé</span>
         </figure>
       </div>
@@ -323,7 +330,10 @@
         </div>
 
         <figure class="product-figure product-figure--wide reveal-img">
-          <img src="assets/machine-internals.jpg" width="1448" height="966" alt="Vue éclatée du distributeur Minuit Retail : panneaux, mécanique de distribution à spirales, module écran, monétique et façade tactile." loading="lazy" />
+          <picture>
+            <source type="image/webp" srcset="assets/machine-internals-768.webp 768w, assets/machine-internals-1448.webp 1448w" sizes="(min-width:1240px) 1176px, 92vw" />
+            <img src="assets/machine-internals.jpg" width="1448" height="966" alt="Vue éclatée du distributeur Minuit Retail : panneaux, mécanique de distribution à spirales, module écran, monétique et façade tactile." loading="lazy" />
+          </picture>
           <figcaption class="cap">
             <span>Conception</span>
             <p>Mécanique de distribution à spirales avec capteur de chute, monétique sans contact, lecteur de document et carte de gestion connectée, assemblés et maintenus par nos équipes.</p>
@@ -357,7 +367,10 @@
 
     <!-- ============ IMAGE BREAK ============ -->
     <section class="break" aria-hidden="false">
-      <img src="assets/terrace.jpg" width="1122" height="1402" alt="Distributeur Minuit Retail sur une terrasse de la Côte d'Azur au coucher de soleil." loading="lazy" />
+      <picture>
+        <source type="image/webp" srcset="assets/terrace-768.webp 768w, assets/terrace-1122.webp 1122w" sizes="100vw" />
+        <img src="assets/terrace.jpg" width="1122" height="1402" alt="Distributeur Minuit Retail sur une terrasse de la Côte d'Azur au coucher de soleil." loading="lazy" />
+      </picture>
       <div class="wrap break-copy">
         <p class="kicker">Disponibilité continue</p>
         <p class="serif">Le service <em>ne s'arrête pas</em> avec le bar.</p>

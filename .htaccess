@@ -44,12 +44,14 @@ RedirectMatch 404 ^/_ne-pas-publier(/.*)?$
 <IfModule mod_mime.c>
   AddType font/woff2 .woff2
   AddType image/svg+xml .svg
+  AddType image/webp .webp
 </IfModule>
 
 # --- Cache navigateur (performance) ---
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/jpeg        "access plus 1 month"
+  ExpiresByType image/webp        "access plus 1 month"
   ExpiresByType image/png         "access plus 1 month"
   ExpiresByType image/svg+xml     "access plus 1 month"
   ExpiresByType text/css          "access plus 1 week"

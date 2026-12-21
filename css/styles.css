@@ -75,6 +75,8 @@ body {
   overflow-x: hidden;
 }
 img, svg, video { max-width: 100%; display: block; }
+/* Les <picture> ne créent pas de boîte : l'<img> se comporte comme avant. */
+picture { display: contents; }
 
 /* Voile de grain global — fixe, discret, au-dessus du contenu (jamais des clics).
    C'est ce qui fait passer le rendu de « template » à « fait main / premium ». */
