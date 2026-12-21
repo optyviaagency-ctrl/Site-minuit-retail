@@ -183,6 +183,7 @@
           .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); })
           .then(function () {
             form.reset(); if (btn) { btn.disabled = false; btn.classList.remove("is-loading"); }
+            try { if (window.plausible) window.plausible("Lead"); } catch (e) {}
             showStatus("ok", "Merci « " + etab + " » — votre demande a bien été envoyée. Nous revenons vers vous sous 24 h, par e-mail ou par téléphone.");
           })
           .catch(function () {
@@ -196,9 +197,18 @@
       var body = "Établissement : " + etab + "\nContact : " + g("f-nom") + "\nType : " + typeLabel
         + "\nTéléphone : " + (g("f-tel") || "—") + "\nE-mail : " + g("f-email") + "\n\nMessage :\n" + (g("f-msg") || "—");
       window.location.href = "mailto:" + FORM_EMAIL + "?subject=" + encodeURIComponent("Demande de partenariat — " + etab) + "&body=" + encodeURIComponent(body);
+      try { if (window.plausible) window.plausible("Lead"); } catch (e) {}
       showStatus("ok", "Merci — votre messagerie s'ouvre pour finaliser l'envoi. Nous revenons vers vous sous 24 h.");
     });
   }
+
+  /* Plausible — autres événements de conversion (sans échec si absent) */
+  function moTrack(name) { try { if (window.plausible) window.plausible(name); } catch (e) {} }
+  var waBtn = document.querySelector(".wa-fab");
+  if (waBtn) waBtn.addEventListener("click", function () { moTrack("WhatsApp"); });
+  Array.prototype.forEach.call(document.querySelectorAll('a[href*="#partenariat"]'), function (a) {
+    a.addEventListener("click", function () { moTrack("Partenaire"); });
+  });
 
   /* ============================================================
      Interactions premium (esprit « bibliothèque UI » — fait main)
