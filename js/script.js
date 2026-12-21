@@ -284,5 +284,140 @@
         btn.addEventListener("pointerleave", function () { btn.style.transform = ""; });
       });
     }
+
+    /* ============================================================
+       5) Motion design — couche cinématique
+       Chaque module isolé : une erreur n'empêche pas les autres.
+       ============================================================ */
+    var run = function (fn) { try { fn(); } catch (e) {} };
+
+    /* Découpe un élément en mots animables, en préservant les balises (ex. <em>) */
+    function splitWords(el) {
+      function walk(node, out) {
+        Array.prototype.forEach.call(node.childNodes, function (ch) {
+          if (ch.nodeType === 3) {
+            ch.textContent.split(/(\s+)/).forEach(function (tok) {
+              if (tok === "") return;
+              if (/^\s+$/.test(tok)) { out.appendChild(document.createTextNode(tok)); return; }
+              var w = document.createElement("span"); w.className = "w";
+              var inner = document.createElement("span"); inner.className = "wi"; inner.textContent = tok;
+              w.appendChild(inner); out.appendChild(w);
+            });
+          } else if (ch.nodeType === 1) {
+            var clone = ch.cloneNode(false);
+            walk(ch, clone);
+            out.appendChild(clone);
+          }
+        });
+      }
+      var frag = document.createElement("span");
+      walk(el, frag);
+      el.textContent = "";
+      el.appendChild(frag);
+      el.classList.add("mo-words");
+      Array.prototype.forEach.call(el.querySelectorAll(".wi"), function (wi, idx) {
+        wi.style.setProperty("--wd", (idx * 55) + "ms");
+      });
+    }
+
+    /* 5a) Entrée hero : mots du titre + séquence kicker/lead/actions/filet */
+    run(function () {
+      var hero = document.querySelector(".hero");
+      var h1 = document.querySelector(".hero h1");
+      if (h1) splitWords(h1);
+      if (hero) hero.classList.add("mo-arm");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (hero) hero.classList.add("mo-in");
+          if (h1) h1.classList.add("in");
+        });
+      });
+    });
+
+    /* 5b) Manifeste révélé mot à mot (déclenché par l'observer .reveal existant) */
+    run(function () {
+      var manif = document.getElementById("manifesto-h");
+      if (manif) splitWords(manif); // conserve sa classe .reveal → .in posé au scroll
+    });
+
+    /* 5c) Tracé des icônes (stroke-dashoffset) au scroll */
+    run(function () {
+      if (!("IntersectionObserver" in window)) return;
+      var sel = ".key .ico svg, .bene .ico svg, .conf-row .ico svg";
+      var svgs = document.querySelectorAll(sel);
+      if (!svgs.length) return;
+      Array.prototype.forEach.call(svgs, function (svg) {
+        svg.classList.add("mo-draw");
+        Array.prototype.forEach.call(svg.querySelectorAll("path,rect,circle,line,polyline,polygon"), function (sh) {
+          var len = 0; try { len = sh.getTotalLength(); } catch (e) {}
+          if (!len) return;
+          sh.style.strokeDasharray = len; sh.style.strokeDashoffset = len; sh.setAttribute("data-len", "1");
+        });
+      });
+      var dio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          Array.prototype.forEach.call(e.target.querySelectorAll("[data-len]"), function (sh, i) {
+            sh.style.transitionDelay = (i * 90) + "ms"; sh.style.strokeDashoffset = "0";
+          });
+          dio.unobserve(e.target);
+        });
+      }, { threshold: 0.4 });
+      Array.prototype.forEach.call(svgs, function (svg) { dio.observe(svg); });
+    });
+
+    /* 5d) Parallaxe léger (hero + manifeste) */
+    run(function () {
+      var items = [];
+      var hm = document.querySelector(".hero-media"), hi = document.querySelector(".hero-media img");
+      var mm = document.querySelector(".manifesto-media"), mi = document.querySelector(".manifesto-media img");
+      if (hm && hi) items.push({ box: hm, img: hi, amt: 34 });
+      if (mm && mi) items.push({ box: mm, img: mi, amt: 26 });
+      if (!items.length) return;
+      items.forEach(function (it) { it.img.style.willChange = "transform"; });
+      var tick = false;
+      function draw() {
+        var vh = window.innerHeight;
+        items.forEach(function (it) {
+          var r = it.box.getBoundingClientRect();
+          if (r.bottom < -50 || r.top > vh + 50) return;
+          var prog = (r.top + r.height / 2 - vh / 2) / vh;
+          var ty = Math.max(-1, Math.min(1, prog)) * -it.amt;
+          it.img.style.transform = "scale(1.1) translateY(" + ty.toFixed(1) + "px)";
+        });
+        tick = false;
+      }
+      window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(draw); } }, { passive: true });
+      window.addEventListener("resize", function () { if (!tick) { tick = true; requestAnimationFrame(draw); } }, { passive: true });
+      draw();
+    });
+
+    /* 5e) Filets de section qui se tracent */
+    run(function () {
+      if (!("IntersectionObserver" in window)) return;
+      var lines = document.querySelectorAll(".section-line");
+      if (!lines.length) return;
+      document.documentElement.classList.add("mo-lines");
+      var lio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("line-in"); lio.unobserve(e.target); } });
+      }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
+      Array.prototype.forEach.call(lines, function (s) { lio.observe(s); });
+    });
+
+    /* 5f) Défilé (marquee) des villes de la zone */
+    run(function () {
+      var list = document.querySelector(".zone-list");
+      if (!list || !list.children.length) return;
+      var items = Array.prototype.slice.call(list.children);
+      var wrap = document.createElement("div");
+      wrap.className = "zone-marquee";
+      list.parentNode.insertBefore(wrap, list);
+      wrap.appendChild(list);
+      items.forEach(function (li) {
+        var c = li.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        list.appendChild(c);
+      });
+    });
   }
 })();

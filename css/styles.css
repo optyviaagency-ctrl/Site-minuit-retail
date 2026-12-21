@@ -737,3 +737,61 @@ html { scrollbar-width: thin; scrollbar-color: var(--surface-2) var(--bg); }
   .product-figure:hover img, .break:hover img { transform: none; }
   .bene:hover, .key:hover { transform: none; }
 }
+
+/* ============================================================
+   MOTION DESIGN — couche cinématique (tout neutralisé sous
+   prefers-reduced-motion via la règle globale + ce garde-fou)
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* — Révélation mot à mot (hero + manifeste) — */
+  .mo-words .w { display: inline-block; overflow: hidden; padding: .14em .03em; margin: -.14em -.03em; }
+  .mo-words .wi {
+    display: inline-block; transform: translateY(120%); opacity: 0;
+    transition: transform .85s var(--ease), opacity .6s var(--ease);
+    transition-delay: var(--wd, 0ms);
+  }
+  .mo-words.in .wi { transform: none; opacity: 1; }
+
+  /* — Entrée hero séquencée (kicker, lead, actions, filet) —
+       Gardée derrière .mo-arm (posé en JS) : sans JS, le hero s'affiche normalement. */
+  .hero.mo-arm .hero-kicker, .hero.mo-arm .hero-lead, .hero.mo-arm .hero-actions {
+    opacity: 0; transform: translateY(14px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+  }
+  .hero.mo-arm.mo-in .hero-kicker  { opacity: 1; transform: none; transition-delay: .05s; }
+  .hero.mo-arm.mo-in .hero-lead    { opacity: 1; transform: none; transition-delay: .5s; }
+  .hero.mo-arm.mo-in .hero-actions { opacity: 1; transform: none; transition-delay: .66s; }
+  .hero.mo-arm .hero-rule { transform: scaleY(0); transform-origin: top; transition: transform .9s var(--ease) .8s; }
+  .hero.mo-arm.mo-in .hero-rule { transform: scaleY(1); }
+
+  /* Conteneur image du hero : recadre le léger zoom de parallaxe */
+  .hero-media { overflow: hidden; }
+
+  /* — Halo néon du pictogramme (pulsation lente) — */
+  @keyframes mo-neon {
+    0%, 100% { filter: drop-shadow(0 0 2px rgba(217,196,156,0.30)); }
+    50%      { filter: drop-shadow(0 0 7px rgba(217,196,156,0.70)); }
+  }
+  .brand-mono { animation: mo-neon 4.6s ease-in-out infinite; }
+
+  /* — Tracé des icônes au scroll (stroke-dashoffset posé en JS) — */
+  .mo-draw * { transition: stroke-dashoffset 1.1s var(--ease); }
+
+  /* — Entrée cinématique de la vue éclatée — */
+  .product-figure--wide.reveal-img { transform: scale(.94); transition: clip-path .9s var(--ease), opacity .9s var(--ease), transform 1s var(--ease); }
+  .product-figure--wide.reveal-img.in { transform: none; }
+
+  /* — Filet de section qui se trace (gardé derrière .mo-lines posé en JS) — */
+  .mo-lines .section-line::before { transform: scaleX(0); transform-origin: 50% 50%; transition: transform 1.1s var(--ease); }
+  .mo-lines .section-line.line-in::before { transform: scaleX(1); }
+
+  /* — Défilé (marquee) des villes de la zone — */
+  .zone-marquee { position: relative; overflow: hidden; margin-top: 40px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+  .zone-marquee .zone-list { flex-wrap: nowrap; width: max-content; max-width: none; margin: 0; animation: mo-marquee 46s linear infinite; }
+  .zone-marquee:hover .zone-list { animation-play-state: paused; }
+  .zone-marquee .zone-list li { white-space: nowrap; }
+  @keyframes mo-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+}
