@@ -179,16 +179,31 @@
         payload.append("_subject", "Nouveau lead Minuit Retail — " + etab);
         payload.append("_template", "table");
         payload.append("_captcha", "false");
-        fetch(FORM_ENDPOINT, { method: "POST", body: payload, headers: { "Accept": "application/json" } })
-          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); })
+        // Timeout : si le service ne répond pas (ex. formulaire non activé),
+        // on abandonne au bout de 15 s pour ne jamais rester bloqué sur « Envoi en cours… ».
+        var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+        var opts = { method: "POST", body: payload, headers: { "Accept": "application/json" } };
+        if (ctrl) opts.signal = ctrl.signal;
+        fetch(FORM_ENDPOINT, opts)
+          .then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (data) {
+              // FormSubmit renvoie success:"false" (texte) ou false si l'adresse n'est pas activée.
+              if (!r.ok || (data && (data.success === false || data.success === "false"))) {
+                throw new Error((data && data.message) || ("HTTP " + r.status));
+              }
+            });
+          })
           .then(function () {
+            if (timer) clearTimeout(timer);
             form.reset(); if (btn) { btn.disabled = false; btn.classList.remove("is-loading"); }
             try { if (window.plausible) window.plausible("Lead"); } catch (e) {}
             showStatus("ok", "Merci « " + etab + " » — votre demande a bien été envoyée. Nous revenons vers vous sous 24 h, par e-mail ou par téléphone.");
           })
           .catch(function () {
+            if (timer) clearTimeout(timer);
             if (btn) { btn.disabled = false; btn.classList.remove("is-loading"); }
-            showStatus("err", "L'envoi a échoué. Réessayez dans un instant, ou écrivez-nous directement à " + CONTACT_EMAIL + ".");
+            showStatus("err", "L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-nous directement à " + CONTACT_EMAIL + ".");
           });
         return;
       }
